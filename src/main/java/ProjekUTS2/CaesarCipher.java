@@ -4,18 +4,6 @@
  */
 package ProjekUTS2;
 import java. util.Scanner;
-//1. Menu
-//2. Pilihan 
-//    1. input kata/kalimat
-//    2. enkripsi (penggeseran huruf)
-//    3. dekripsi/ menampilkan hasil enkrpsi
-//    4. menampilkan riwayat
-//    5. keluar
-//3. metode
-//    1. metode enkripsi
-//    2. metode dekripsi
-//    3. 
-
 public class CaesarCipher {//awal class CaesarCipher
     public static void main(String[] args) {//awal program yang dijalankan
         Scanner input=new Scanner(System.in);//deklarasi objek scanner
@@ -39,36 +27,33 @@ public class CaesarCipher {//awal class CaesarCipher
                          charKalimat = new char[kalimat.length()];//mengalokasikan array charKalimat supaya menampung jumlah elemen sebanyak panjang kalimat
                          arrayChar(kalimat, charKalimat);//memanggil metode arrayChar dengan parameter kalimat dan charKalimat
                          System.out.println(charKalimat[0]);
-
                          break;//keluar dari case 1
                 case 2: if (kalimat.length()!= 0){//apakah panjang kalimat != 0
-                        do{//jika benar lakukan perintah berikut:
-                            System.out.print("Masukkan key (key = jumlah pergerseran) tidak boleh negatif: ");//meminta input untuk key
-                            key = input.nextInt();//menyimpan input ke variabel key
-                        } while (key <= 0);//melakukan perulangan selama key <= 0 
-                        kalimatEnkripsi = new char[kalimat.length()];//mengalokasikan kalimatEnkripsi untuk menampung elemen sebanyak panjang kalimat
-                        enkripsi(charKalimat, kalimatEnkripsi, key);//memanggil metode enkripsi dengan menggunakan parameter array charKalimat dan array kalimatEnkripsi
-                        break;//keluar dari case 2
-                        } else {//jika salah, tampilkan pesan peringatan
-
-                         break;
-                case 2: if (kalimat.length()!= 0){
-                        do{
-                            System.out.print("Masukkan key (key = jumlah pergerseran) tidak boleh negatif: ");
-                            key = input.nextInt();
-                        } while (key <= 0);
-                        kalimatEnkripsi = new char[kalimat.length()];
-                        enkripsi(charKalimat, kalimatEnkripsi, key);
-                        break;
-                        } else {
-
-                            System.out.println("Anda belum menginputkan kalimat!");
+                            do{//jika benar lakukan perintah berikut:
+                                System.out.print("Masukkan key (key = jumlah pergerseran) tidak boleh negatif: ");//meminta input untuk key
+                                key = input.nextInt();//menyimpan input ke variabel key
+                            } while (key <= 0);//melakukan perulangan selama key <= 0 
+                            kalimatEnkripsi = new char[kalimat.length()];//mengalokasikan kalimatEnkripsi untuk menampung elemen sebanyak panjang kalimat
+                            enkripsi(charKalimat, kalimatEnkripsi, key);//memanggil metode enkripsi dengan menggunakan parameter array charKalimat dan array kalimatEnkripsi
                             break;//keluar dari case 2
+                        } else {//jika salah, tampilkan pesan peringatan
+                            System.out.println("Anda belum menginputkan kalimat!");
+                            break;
                         }
-                case 3: dekripsi(charKalimat, key, kalimatEnkripsi);//memanggil metode dekripsi dengan parameter array charKalimat, key, array kalimatEnkripsi
-                        break;//keluar dari case 3
-                case 4: tampilanRiwayat(kalimat, kalimatEnkripsi, key);//memanggil metode tampilanRiwayat dengan parameter kalimat, kalimatEnkripsi, key
-                        break;//keluar dari case 4
+                case 3: if (kalimat.length() != 0){
+                            dekripsi(charKalimat, key, kalimatEnkripsi);//memanggil metode dekripsi dengan parameter array charKalimat, key, array kalimatEnkripsi
+                            break;//keluar dari case 3
+                        } else {
+                            System.out.println("Anda belum menginputkan kalimat!");
+                            break;
+                        }
+                case 4: if (kalimat.length() != 0){
+                            tampilanRiwayat(kalimat, kalimatEnkripsi, key);//memanggil metode tampilanRiwayat dengan parameter kalimat, kalimatEnkripsi, key
+                            break;//keluar dari case 4
+                        } else {
+                            System.out.println("Anda belum menginputkan kalimat!");
+                            break;
+                        }
                 case 5: System.out.println("Program berakhir, terima kasih");
                         break;//keluar dari case 5
                 default: System.out.println("Pilihan anda tidak valid");
@@ -78,8 +63,8 @@ public class CaesarCipher {//awal class CaesarCipher
         } while (n != 5);//melakukan perulangan selama n != 5
     }//akhir program yang dijalankan
     
-    static void arrayChar(String kalimat, char[] arrayChar){
-        for (int i = 0; i < kalimat.length(); i++) {
+    static void arrayChar(String kalimat, char[] arrayChar){//deklarasi metode arrayCar
+        for (int i = 0; i < kalimat.length(); i++) {//
             arrayChar[i] = kalimat.charAt(i);
         }
     }
