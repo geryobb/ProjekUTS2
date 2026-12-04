@@ -18,6 +18,7 @@ public class CaesarCipher {//awal class CaesarCipher
             System.out.println("3. Dekripsi");
             System.out.println("4. Tampilkan Riwayat");
             System.out.println("5. Keluar");
+            //meminta input n untuk memilih menu 
             System.out.print("Pilih menu: ");
             n = input.nextInt();
             input.nextLine();
@@ -26,7 +27,6 @@ public class CaesarCipher {//awal class CaesarCipher
                          kalimat = input.nextLine();//menyimpan kalimat itu ke variabel kalimat
                          charKalimat = new char[kalimat.length()];//mengalokasikan array charKalimat supaya menampung jumlah elemen sebanyak panjang kalimat
                          arrayChar(kalimat, charKalimat);//memanggil metode arrayChar dengan parameter kalimat dan charKalimat
-                         System.out.println(charKalimat[0]);
                          break;//keluar dari case 1
                 case 2: if (kalimat.length()!= 0){//apakah panjang kalimat != 0
                             do{//jika benar lakukan perintah berikut:
@@ -91,23 +91,17 @@ public class CaesarCipher {//awal class CaesarCipher
         System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi)); /* menampilkan tulisan Hasil Enkripsi: dan membuat String baru yang 
                                                                               berisi arrayEnkripsi (membuat 1 kalimat) */
     } // kurawal penutup metode enkripsi
-    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){
-        //menunjukkan proses menggantikan setiap charakter (huruf) pada charKalimat menjadi kalimatEnkripsi
-        //bentuknya seperti contoh:
-        //kalimat       key     enkripsi
-        //A             2       C
-        //G             2       I
-        //
-        //diatas hanya contoh, nanti huruf dibawah kalimat diganti dengan elemen pada array charKalimat
-        //angka dibawah key diganti dengan nilai key
-        //huruf dibawah enkripsi diganti dengan elemen pada array kalimatEnkripsi
-        //gunakan loop untuk menampilkan semua elemen atau huruf pada array charKalimat dan kalimatEnkrpsi
+    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
+        System.out.println("Kalimat       Key     enkripsi");//menampikan tulisan berikut
+        for (int i = 0; i < charKalimat.length; i++) {//melakukan perulangan sebanyak charKalimat.length kali
+            System.out.println(charKalimat[i]+"             "+key+"       "+kalimatEnkripsi[i]);//menampilkan setiap huruf dan hasil perubahannya
+        }
     }
-    static void tampilanRiwayat(String kalimat, char[] enkripsi, int key){
-        //menampilkan kalimat awal, key, dan hasil enkripsi
-        //penampilannya seperti ini:
-        //"kalimat awal:...."
-        //"Key: ...."
-        //"kalimat enkripsi: ...."
-    }
+    static void tampilanRiwayat(String kalimat, char[] arrayEnkripsi, int key){ /* metode tampilkanRiwayat dengan parameter kalimat(kalimat asli), 
+                                                                                   arrayEnkripsi (tempat hasil perubahan), dan key (gesernya)*/
+        System.out.println("Kalimat awal: "+kalimat); // menampilkan tulisan Kalimat awal: beserta kalimatnya
+        System.out.println("Key: "+key); // menampilkan tulisan Key: beserta key/geser nya
+        System.out.println("Kalimat enkripsi: "+new String(arrayEnkripsi)); /* menampilkan tulisan kalimat enkripsi beserta String baru yang berisi 
+                                                                               arrayEnkripsi(perubahan kalimatnya)*/
+    } // kurawal penutup metode tampilanRiwayat
 }//akhir class CaesarCipher
