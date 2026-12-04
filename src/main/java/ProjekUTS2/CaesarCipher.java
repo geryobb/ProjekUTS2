@@ -39,6 +39,7 @@ public class CaesarCipher {//awal class CaesarCipher
                          charKalimat = new char[kalimat.length()];//mengalokasikan array charKalimat supaya menampung jumlah elemen sebanyak panjang kalimat
                          arrayChar(kalimat, charKalimat);//memanggil metode arrayChar dengan parameter kalimat dan charKalimat
                          System.out.println(charKalimat[0]);
+
                          break;//keluar dari case 1
                 case 2: if (kalimat.length()!= 0){//apakah panjang kalimat != 0
                         do{//jika benar lakukan perintah berikut:
@@ -46,9 +47,21 @@ public class CaesarCipher {//awal class CaesarCipher
                             key = input.nextInt();//menyimpan input ke variabel key
                         } while (key <= 0);//melakukan perulangan selama key <= 0 
                         kalimatEnkripsi = new char[kalimat.length()];//mengalokasikan kalimatEnkripsi untuk menampung elemen sebanyak panjang kalimat
-                        enkripsi(charKalimat, kalimatEnkripsi);//memanggil metode enkripsi dengan menggunakan parameter array charKalimat dan array kalimatEnkripsi
+                        enkripsi(charKalimat, kalimatEnkripsi, key);//memanggil metode enkripsi dengan menggunakan parameter array charKalimat dan array kalimatEnkripsi
                         break;//keluar dari case 2
                         } else {//jika salah, tampilkan pesan peringatan
+
+                         break;
+                case 2: if (kalimat.length()!= 0){
+                        do{
+                            System.out.print("Masukkan key (key = jumlah pergerseran) tidak boleh negatif: ");
+                            key = input.nextInt();
+                        } while (key <= 0);
+                        kalimatEnkripsi = new char[kalimat.length()];
+                        enkripsi(charKalimat, kalimatEnkripsi, key);
+                        break;
+                        } else {
+
                             System.out.println("Anda belum menginputkan kalimat!");
                             break;//keluar dari case 2
                         }
@@ -70,9 +83,26 @@ public class CaesarCipher {//awal class CaesarCipher
             arrayChar[i] = kalimat.charAt(i);
         }
     }
-    static void enkripsi(char[] charKalimat, char[] arrayEnkripsi){
-        //mengenkripsi kalimat dengan menggeserkan sebanyak key
-        //gunakan contoh rumus yang ada di screenshot di grup
+    static void enkripsi(char[] charKalimat, char[] arrayEnkripsi, int key){
+        key = key % 26;
+        
+        for (int i = 0; i < charKalimat.length; i++) {
+            char huruf = charKalimat[i];
+            
+            if (huruf >= 'A' && huruf <= 'Z'){
+                huruf = (char) (huruf + key);
+                if (huruf > 'Z'){
+                    huruf = (char) (huruf - 26);
+                }
+             } else if (huruf  >= 'a' && huruf <= 'z'){
+                 huruf = (char) (huruf + key);
+                 if (huruf > 'z'){
+                     huruf = (char) (huruf - 26);
+                 }
+             }
+            arrayEnkripsi[i] = huruf;
+        }
+        System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi));
     }
     static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){
         //menunjukkan proses menggantikan setiap charakter (huruf) pada charKalimat menjadi kalimatEnkripsi
