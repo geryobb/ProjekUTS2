@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package ProjekUTS2;
-import java. util.Scanner;
+import java. util.Scanner;//mengimpor objek scanner
 public class CaesarCipher {//awal class CaesarCipher
     public static void main(String[] args) {//awal program yang dijalankan
         Scanner input=new Scanner(System.in);//deklarasi objek scanner
@@ -40,19 +40,19 @@ public class CaesarCipher {//awal class CaesarCipher
                             System.out.println("Anda belum menginputkan kalimat!");
                             break;
                         }
-                case 3: if (kalimat.length() != 0){
+                case 3: if (kalimat.length() != 0){//apakah panjang kalimat != 0
                             dekripsi(charKalimat, key, kalimatEnkripsi);//memanggil metode dekripsi dengan parameter array charKalimat, key, array kalimatEnkripsi
                             break;//keluar dari case 3
                         } else {
                             System.out.println("Anda belum menginputkan kalimat!");
                             break;
                         }
-                case 4: if (kalimat.length() != 0){
+                case 4: if (kalimat.length() != 0){//apakah panjang kalimat != 0
                             tampilanRiwayat(kalimat, kalimatEnkripsi, key);//memanggil metode tampilanRiwayat dengan parameter kalimat, kalimatEnkripsi, key
                             break;//keluar dari case 4
-                        } else {
+                        } else {//jika salah, tampilkan pesan peringatan
                             System.out.println("Anda belum menginputkan kalimat!");
-                            break;
+                            break;//keluar dari case 4
                         }
                 case 5: System.out.println("Program berakhir, terima kasih");
                         break;//keluar dari case 5
@@ -63,9 +63,9 @@ public class CaesarCipher {//awal class CaesarCipher
         } while (n != 5);//melakukan perulangan selama n != 5
     }//akhir program yang dijalankan
     
-    static void arrayChar(String kalimat, char[] arrayChar){//deklarasi metode arrayCar
-        for (int i = 0; i < kalimat.length(); i++) {//
-            arrayChar[i] = kalimat.charAt(i);
+    static void arrayChar(String kalimat, char[] arrayChar){//deklarasi metode arrayChar
+        for (int i = 0; i < kalimat.length(); i++) {//melakukan perulangan sebanyak panjang kalimat
+            arrayChar[i] = kalimat.charAt(i);//menyimpan char kalimat pada index ke i ke arrayChar[i]
         }
     }
     static void enkripsi(char[] charKalimat, char[] arrayEnkripsi, int key){
