@@ -68,27 +68,29 @@ public class CaesarCipher {//awal class CaesarCipher
             arrayChar[i] = kalimat.charAt(i);//menyimpan char kalimat pada index ke i ke arrayChar[i]
         }
     }
-    static void enkripsi(char[] charKalimat, char[] arrayEnkripsi, int key){
-        key = key % 26;
+    static void enkripsi(char[] charKalimat, char[] arrayEnkripsi, int key){ /* metode enkripsi dengan parameter charKalimat (kalimat asli),
+                                                                                arrayEnkripsi (tempat hasil), dan key(jumlah geser) */
+        key = key % 26; // mencari key, dengan key modulo(bagi) 26 (key lebih dari 26 akan di hitung kembali ke abjad awal)
         
-        for (int i = 0; i < charKalimat.length; i++) {
-            char huruf = charKalimat[i];
+        for (int i = 0; i < charKalimat.length; i++) { /* akan mengulangi huruf pertama (i=0) sampai  huruf terakhir, i akan bertambah setiap perulangan*/
+            char huruf = charKalimat[i]; // ambil charKalimat ke-i, lalu simpan ke variabel huruf bertipe data char
             
-            if (huruf >= 'A' && huruf <= 'Z'){
-                huruf = (char) (huruf + key);
-                if (huruf > 'Z'){
-                    huruf = (char) (huruf - 26);
+            if (huruf >= 'A' && huruf <= 'Z'){ // jika huruf (besar) mempunyai interval lebih dari atau sama dengan 'A' sampai kurang dari  atau sama dengan 'Z'
+                huruf = (char) (huruf + key); // geser huruf maju sebanyak key (huruf + key), (char) buat ngubah hasil angkanya balik jadi huruf
+                if (huruf > 'Z'){ // jika huruf (besar) melebihi huruf Z 
+                    huruf = (char) (huruf - 26); // huruf - 26 itu untuk mengembalikan ke awal alfabet, lalu diubah menjadi huruf memakai char
                 }
-             } else if (huruf  >= 'a' && huruf <= 'z'){
-                 huruf = (char) (huruf + key);
-                 if (huruf > 'z'){
-                     huruf = (char) (huruf - 26);
-                 }
-             }
-            arrayEnkripsi[i] = huruf;
-        }
-        System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi));
-    }
+             } else if (huruf  >= 'a' && huruf <= 'z'){ // jika huruf (kecil) mempunyai interval lebih dari atau sama dengan 'a' sampai kurang dari  atau sama dengan 'z'
+                 huruf = (char) (huruf + key); // geser huruf maju sebanyak key (huruf + key), (char) buat ngubah hasil angkanya balik jadi huruf
+                 if (huruf > 'z'){ // jika huruf (kecil) melebihi huruf z 
+                     huruf = (char) (huruf - 26); // huruf - 26 itu untuk mengembalikan ke awal alfabet, lalu diubah menjadi huruf memakai char
+                 } // kurawal penutup if
+             } // kurawal penutup else if
+            arrayEnkripsi[i] = huruf; // simpan hasil array huruf ke dalam arrayEnkrispsi ke-i (setiap huruf disimpan dalam arrayEnkripsi)
+        } // kurawal penutup for
+        System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi)); /* menampilkan tulisan Hasil Enkripsi: dan membuat String baru yang 
+                                                                              berisi arrayEnkripsi (membuat 1 kalimat) */
+    } // kurawal penutup metode enkripsi
     static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){
         //menunjukkan proses menggantikan setiap charakter (huruf) pada charKalimat menjadi kalimatEnkripsi
         //bentuknya seperti contoh:
@@ -108,4 +110,4 @@ public class CaesarCipher {//awal class CaesarCipher
         //"Key: ...."
         //"kalimat enkripsi: ...."
     }
-}
+}//akhir class CaesarCipher
