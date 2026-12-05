@@ -40,17 +40,23 @@ public class CaesarCipher {//awal class CaesarCipher
                             System.out.println("Anda belum menginputkan kalimat!");
                             break;
                         }
-                case 3: if (kalimat.length() != 0){//apakah panjang kalimat != 0
+                case 3: if (kalimat.length() != 0 && kalimatEnkripsi.length != 0){//apakah panjang kalimat != 0 dan panjang kalimatEnkripsi != 0
                             dekripsi(charKalimat, key, kalimatEnkripsi);//memanggil metode dekripsi dengan parameter array charKalimat, key, array kalimatEnkripsi
                             break;//keluar dari case 3
-                        } else {
+                        } else if (kalimatEnkripsi.length == 0){//jika salah, apakah kalimatEnkripsi == 0
+                            System.out.println("Anda belum mengenkripsi kalimat!");
+                            break;//jika benar keluar dari case 3
+                        } else {//jika salah:
                             System.out.println("Anda belum menginputkan kalimat!");
-                            break;
+                            break;//keluar dari case 3
                         }
-                case 4: if (kalimat.length() != 0){//apakah panjang kalimat != 0
+                case 4: if (kalimat.length() != 0 && kalimatEnkripsi.length != 0){//apakah panjang kalimat != 0 dan panjang kalimatEnkripsi != 0
                             tampilanRiwayat(kalimat, kalimatEnkripsi, key);//memanggil metode tampilanRiwayat dengan parameter kalimat, kalimatEnkripsi, key
                             break;//keluar dari case 4
-                        } else {//jika salah, tampilkan pesan peringatan
+                        } else if (kalimatEnkripsi.length == 0){//jika salah, apakah kalimatEnkripsi == 0
+                            System.out.println("Anda belum mengenkripsi kalimat!");
+                            break;//keluar dari case 4
+                        } else {
                             System.out.println("Anda belum menginputkan kalimat!");
                             break;//keluar dari case 4
                         }
@@ -91,10 +97,20 @@ public class CaesarCipher {//awal class CaesarCipher
         System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi)); /* menampilkan tulisan Hasil Enkripsi: dan membuat String baru yang 
                                                                               berisi arrayEnkripsi (membuat 1 kalimat) */
     } // kurawal penutup metode enkripsi
-    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
-        System.out.println("Kalimat       Key     enkripsi");//menampikan tulisan berikut
-        for (int i = 0; i < charKalimat.length; i++) {//melakukan perulangan sebanyak charKalimat.length kali
-            System.out.println(charKalimat[i]+"             "+key+"       "+kalimatEnkripsi[i]);//menampilkan setiap huruf dan hasil perubahannya
+//    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
+//        System.out.println("Kalimat       Key     enkripsi");//menampikan tulisan berikut
+//        for (int i = 0; i < charKalimat.length; i++) {//melakukan perulangan sebanyak charKalimat.length kali
+//            System.out.println(charKalimat[i]+"             "+key+"       "+kalimatEnkripsi[i]);//menampilkan setiap huruf dan hasil perubahannya
+//        }
+//    }
+    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi) {//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
+        System.out.println("===== PROSES ENKRIPSI =====");
+        System.out.printf("%-15s %-15s %-15s%n",
+                "Kalimat", "Key", "Enkripsi");
+
+        for (int i = 0; i < charKalimat.length; i++) {//melakukan perulangan seanyak charKalimat.length kali
+            System.out.printf("%-15s %-15d %-15s%n",
+                    charKalimat[i], key, kalimatEnkripsi[i]);//menampilkan huruf kalimat awal, key, dan hasil enkripsi
         }
     }
     static void tampilanRiwayat(String kalimat, char[] arrayEnkripsi, int key){ /* metode tampilkanRiwayat dengan parameter kalimat(kalimat asli), 
