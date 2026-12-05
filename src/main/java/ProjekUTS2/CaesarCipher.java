@@ -97,13 +97,7 @@ public class CaesarCipher {//awal class CaesarCipher
         System.out.println("Hasil enkripsi: "+ new String(arrayEnkripsi)); /* menampilkan tulisan Hasil Enkripsi: dan membuat String baru yang 
                                                                               berisi arrayEnkripsi (membuat 1 kalimat) */
     } // kurawal penutup metode enkripsi
-//    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi){//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
-//        System.out.println("Kalimat       Key     enkripsi");//menampikan tulisan berikut
-//        for (int i = 0; i < charKalimat.length; i++) {//melakukan perulangan sebanyak charKalimat.length kali
-//            System.out.println(charKalimat[i]+"             "+key+"       "+kalimatEnkripsi[i]);//menampilkan setiap huruf dan hasil perubahannya
-//        }
-//    }
-    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi) {//deklarasi metode yang menerima parameter charKalimat, key, kalimatEnkripsi
+    static void dekripsi(char[] charKalimat, int key, char[] kalimatEnkripsi) {//deklarasi metode dekripsi yang menerima parameter charKalimat, key, kalimatEnkripsi
         System.out.println("===== PROSES ENKRIPSI =====");
         System.out.printf("%-15s %-15s %-15s%n",
                 "Kalimat", "Key", "Enkripsi");
@@ -112,12 +106,11 @@ public class CaesarCipher {//awal class CaesarCipher
             System.out.printf("%-15s %-15d %-15s%n",
                     charKalimat[i], key, kalimatEnkripsi[i]);//menampilkan huruf kalimat awal, key, dan hasil enkripsi
         }
-    }
-    static void tampilanRiwayat(String kalimat, char[] arrayEnkripsi, int key){ /* metode tampilkanRiwayat dengan parameter kalimat(kalimat asli), 
-                                                                                   arrayEnkripsi (tempat hasil perubahan), dan key (gesernya)*/
-        System.out.println("Kalimat awal: "+kalimat); // menampilkan tulisan Kalimat awal: beserta kalimatnya
-        System.out.println("Key: "+key); // menampilkan tulisan Key: beserta key/geser nya
-        System.out.println("Kalimat enkripsi: "+new String(arrayEnkripsi)); /* menampilkan tulisan kalimat enkripsi beserta String baru yang berisi 
-                                                                               arrayEnkripsi(perubahan kalimatnya)*/
-    } // kurawal penutup metode tampilanRiwayat
+    }//akhir metode dekripsi
+    static void tampilanRiwayat(String kalimat, char[] enkripsi, int key) {//deklarasi metode tampilanRiwayat yang menerima parameter kalimat, enkripsi, key
+        System.out.println("===== RIWAYAT =====");
+        System.out.println("Kalimat awal    : " + kalimat);//menampilkan kalimat asli
+        System.out.println("Key             : " + key);//menampilkan key
+        System.out.println("Kalimat enkripsi: " + new String(enkripsi));//menampilkan kalimat enkripsi yang berisi array enkripsi
+    }//akhir metode tampilanRiwayat
 }//akhir class CaesarCipher
