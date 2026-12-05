@@ -34,7 +34,7 @@ public class CaesarCipher {//awal class CaesarCipher
                                 key = input.nextInt();//menyimpan input ke variabel key
                             } while (key <= 0);//melakukan perulangan selama key <= 0 
                             kalimatEnkripsi = new char[kalimat.length()];//mengalokasikan kalimatEnkripsi untuk menampung elemen sebanyak panjang kalimat
-                            enkripsi(charKalimat, kalimatEnkripsi, key);//memanggil metode enkripsi dengan menggunakan parameter array charKalimat dan array kalimatEnkripsi
+                            enkripsi(charKalimat, kalimatEnkripsi, key);//memanggil metode enkripsi dengan parameter array charKalimat dan array kalimatEnkripsi
                             break;//keluar dari case 2
                         } else {//jika salah, tampilkan pesan peringatan
                             System.out.println("Anda belum menginputkan kalimat!");
